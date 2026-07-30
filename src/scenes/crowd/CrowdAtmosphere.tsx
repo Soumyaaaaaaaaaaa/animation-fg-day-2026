@@ -8,7 +8,7 @@ const DUST = 360;
 
 export function CrowdAtmosphere() {
   const points = useRef<THREE.Points>(null);
-  const spotTarget = useRef<THREE.Object3D>(null);
+  const spotRef = useRef<THREE.SpotLight>(null);
 
   const positions = useMemo(() => {
     const arr = new Float32Array(DUST * 3);
@@ -27,6 +27,10 @@ export function CrowdAtmosphere() {
   }, []);
 
   useFrame((_, delta) => {
+    if (spotRef.current) {
+      spotRef.current.target.position.set(0, 0.5, 0);
+      spotRef.current.target.updateMatrixWorld();
+    }
     if (!points.current) return;
     const attr = points.current.geometry.attributes.position as THREE.BufferAttribute;
     const arr = attr.array as Float32Array;
@@ -49,15 +53,14 @@ export function CrowdAtmosphere() {
         shadow-mapSize={[1024, 1024]}
       />
 
-      <object3D ref={spotTarget} position={[0, 0.5, 0]} />
       <spotLight
+        ref={spotRef}
         position={[0, 8, 2]}
         angle={0.32}
         penumbra={0.75}
         intensity={3.8}
         color="#ff4d8d"
         castShadow
-        target={spotTarget.current ?? undefined}
       />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
