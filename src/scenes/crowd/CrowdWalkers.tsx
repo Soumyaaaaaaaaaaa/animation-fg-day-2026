@@ -55,7 +55,7 @@ export function CrowdWalkers() {
 
     for (let i = 0; i < COUNT; i++) {
       let x = (Math.random() - 0.5) * 46;
-      let z = (Math.random() - 0.5) * 46;
+      const z = (Math.random() - 0.5) * 46;
       if (Math.abs(x) < 1.4 && Math.abs(z) < 1.4) {
         x += x >= 0 ? 2.8 : -2.8;
       }
