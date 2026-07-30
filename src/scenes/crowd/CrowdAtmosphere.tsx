@@ -4,21 +4,26 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const DUST = 400;
+const DUST = 360;
 
 export function CrowdAtmosphere() {
   const points = useRef<THREE.Points>(null);
+  const spotTarget = useRef<THREE.Object3D>(null);
 
-  const { positions, speeds } = useMemo(() => {
-    const positions = new Float32Array(DUST * 3);
-    const speeds = new Float32Array(DUST);
+  const positions = useMemo(() => {
+    const arr = new Float32Array(DUST * 3);
     for (let i = 0; i < DUST; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 40;
-      positions[i * 3 + 1] = Math.random() * 8;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
-      speeds[i] = 0.1 + Math.random() * 0.35;
+      arr[i * 3] = (Math.random() - 0.5) * 40;
+      arr[i * 3 + 1] = Math.random() * 8;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * 40;
     }
-    return { positions, speeds };
+    return arr;
+  }, []);
+
+  const speeds = useMemo(() => {
+    const arr = new Float32Array(DUST);
+    for (let i = 0; i < DUST; i++) arr[i] = 0.1 + Math.random() * 0.35;
+    return arr;
   }, []);
 
   useFrame((_, delta) => {
@@ -34,23 +39,25 @@ export function CrowdAtmosphere() {
 
   return (
     <>
-      <fog attach="fog" args={["#05030a", 6, 32]} />
-      <ambientLight intensity={0.15} color="#1a1025" />
+      <fog attach="fog" args={["#05030a", 7, 30]} />
+      <ambientLight intensity={0.14} color="#1a1025" />
       <directionalLight
         position={[4, 10, 6]}
-        intensity={0.35}
+        intensity={0.32}
         color="#6a5a80"
         castShadow
         shadow-mapSize={[1024, 1024]}
       />
+
+      <object3D ref={spotTarget} position={[0, 0.5, 0]} />
       <spotLight
         position={[0, 8, 2]}
-        angle={0.35}
-        penumbra={0.7}
-        intensity={3.5}
+        angle={0.32}
+        penumbra={0.75}
+        intensity={3.8}
         color="#ff4d8d"
         castShadow
-        target-position={[0, 0, 0]}
+        target={spotTarget.current ?? undefined}
       />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow>
@@ -62,15 +69,16 @@ export function CrowdAtmosphere() {
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            args={[positions, 3]}
             count={DUST}
+            array={positions}
+            itemSize={3}
           />
         </bufferGeometry>
         <pointsMaterial
           size={0.035}
           color="#ff8fb8"
           transparent
-          opacity={0.35}
+          opacity={0.32}
           depthWrite={false}
           blending={THREE.AdditiveBlending}
           sizeAttenuation
