@@ -72,9 +72,7 @@ export function CrowdAtmosphere() {
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={DUST}
-            array={positions}
-            itemSize={3}
+            args={[positions, 3]}
           />
         </bufferGeometry>
         <pointsMaterial
