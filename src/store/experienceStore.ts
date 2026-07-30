@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import type { SceneId, TransitionKind } from "@/types/experience";
+import { SCENE_ORDER, type SceneId, type TransitionKind } from "@/types/experience";
 
 interface ExperienceState {
   currentScene: SceneId;
@@ -18,8 +18,6 @@ interface ExperienceState {
   setProgress: (value: number) => void;
   nextScene: () => void;
 }
-
-import { SCENE_ORDER } from "@/types/experience";
 
 export const useExperienceStore = create<ExperienceState>((set, get) => ({
   currentScene: "loading",

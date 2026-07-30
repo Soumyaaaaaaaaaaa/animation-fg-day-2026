@@ -1,23 +1,9 @@
 "use client";
 
-import { Howl, Howler } from "howler";
+import { Howler } from "howler";
 import { useExperienceStore } from "@/store/experienceStore";
 
-type SoundId =
-  | "heartbeat"
-  | "boot"
-  | "glitch"
-  | "found"
-  | "click"
-  | "hover"
-  | "ambient";
-
-const SOUND_URLS: Partial<Record<SoundId, string>> = {
-  // Procedural / data-URI fallbacks are generated at runtime when files are missing
-};
-
 class AudioEngine {
-  private sounds = new Map<SoundId, Howl>();
   private unlocked = false;
   private heartbeatInterval: ReturnType<typeof setInterval> | null = null;
   private ctx: AudioContext | null = null;
