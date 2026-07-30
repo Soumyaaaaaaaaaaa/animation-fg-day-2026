@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { audio } from "@/lib/audio";
 import { HER_NAME, LOADING_LINES } from "@/lib/constants";
 import { useExperienceStore } from "@/store/experienceStore";
+import { Fireflies } from "@/components/ui/Fireflies";
 
 type Phase =
   | "idle"
@@ -37,6 +38,7 @@ export function LoadingScreen() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [bootText, setBootText] = useState("");
   const [started, setStarted] = useState(false);
+  const [burst, setBurst] = useState(false);
   const countObj = useRef({ value: 0 });
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -123,6 +125,7 @@ export function LoadingScreen() {
 
     audio.stopHeartbeatLoop();
     audio.playFoundChime();
+    setBurst(true);
     setPhase("found");
     setBootText("");
 
@@ -249,6 +252,8 @@ export function LoadingScreen() {
           `,
         }}
       />
+
+      {started && <Fireflies count={56} burst={burst} />}
 
       {/* Scanline */}
       <div
