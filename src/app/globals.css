@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black: #030008;
+  --deep-purple: #1a0a2e;
+  --purple: #4a1a6b;
+  --pink: #ff4d8d;
+  --pink-soft: #ff8fb8;
+  --pink-glow: #ff2d6f;
+  --white: #f7f0f5;
+  --soft-white: #e8dce3;
+  --aurora-1: #7b2ff7;
+  --aurora-2: #f107a3;
+  --aurora-3: #2d1b69;
+  --background: var(--black);
+  --foreground: var(--white);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-glow: var(--pink-glow);
+  --color-deep-purple: var(--deep-purple);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-cormorant);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none;
+}
+
+body:not(.custom-cursor) {
+  cursor: auto;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background: rgba(255, 77, 141, 0.35);
+  color: white;
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1%);
+  }
+  75% {
+    transform: translate(-1%, -1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Hide default focus ring in favor of cinematic focus */
+:focus-visible {
+  outline: 1px solid rgba(255, 143, 184, 0.5);
+  outline-offset: 3px;
+}
+
+button,
+a,
+[data-cursor="interactive"] {
+  cursor: none;
 }
