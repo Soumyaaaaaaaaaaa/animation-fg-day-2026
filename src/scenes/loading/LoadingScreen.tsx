@@ -316,7 +316,7 @@ export function LoadingScreen() {
             ref={lineRef}
             className="font-mono text-sm leading-relaxed tracking-wide text-pink-100/80 sm:text-base"
           >
-            <span className="text-pink-400/70">{"> ">", " "}</span>
+            <span className="text-pink-400/70">&gt;&nbsp;</span>
             {bootText}
             <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-[2px] bg-pink-400 animate-pulse" />
           </p>
